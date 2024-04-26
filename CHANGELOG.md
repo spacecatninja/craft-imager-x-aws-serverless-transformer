@@ -1,5 +1,10 @@
 # AWS Serverless Image Handler transformer for Imager X Changelog
 
+## 2.1.1 - 2024-04-26
+
+### Fixed
+- Fixed an issue with uppercase file extensions (thanks, @chadwells).
+
 ## 2.1.0 - 2023-06-21
 
 ### Added
