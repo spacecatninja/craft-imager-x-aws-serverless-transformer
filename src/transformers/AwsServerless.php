@@ -159,8 +159,8 @@ class AwsServerless extends Component implements TransformerInterface
         }
         
         // Set format
-        $format = $transformerParams['toFormat'] ?? $transform['format'] ?? $image->getExtension();
-        
+        $format = strtolower((string)($transformerParams['toFormat'] ?? $transform['format'] ?? $image->getExtension()));
+
         if ($format === 'gif') { // If format is `gif`, we have to deal with it...
             if (!empty($settings->autoConvertGif)) {
                 if (is_string($settings->autoConvertGif)) {
