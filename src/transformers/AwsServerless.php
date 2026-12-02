@@ -140,8 +140,8 @@ class AwsServerless extends Component implements TransformerInterface
             $edits['extend'] = [
                 'top' => $transform['pad'][0],
                 'bottom' => $transform['pad'][2],
-                'left' => $transform['pad'][1],
-                'right' => $transform['pad'][3]
+                'left' => $transform['pad'][3],
+                'right' => $transform['pad'][1]
             ];
             
             if (!empty($bgColor) && $bgColor !== 'transparent') {
