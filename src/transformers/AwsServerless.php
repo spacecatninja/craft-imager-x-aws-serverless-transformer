@@ -38,7 +38,12 @@ class AwsServerless extends Component implements TransformerInterface
         'JPEG' => 'jpeg',
         'PNG' => 'png'
     ];
-    
+
+    /**
+     * Output formats the image handler can create. Other formats fall back to JPEG, or PNG for SVG.
+     */
+    public static array $supportedOutputFormats = ['jpeg', 'png', 'webp', 'gif', 'avif', 'tiff', 'tif', 'heif'];
+
     /**
      * @param Asset|string $image
      * @param array $transforms
@@ -176,6 +181,14 @@ class AwsServerless extends Component implements TransformerInterface
         }
 
         $format = self::$formatTranslate[$format] ?? $format;
+
+        // The image handler can't create every format, ie HEIC, BMP, JXL and SVG.
+        if (!\in_array($format, self::$supportedOutputFormats, true)) {
+            $fallbackFormat = $format === 'svg' ? 'png' : 'jpeg';
+            Craft::warning('The AWS Serverless Image Handler can not create `' . $format . '` images, `' . $fallbackFormat . '` was used instead.', __METHOD__);
+            $format = $fallbackFormat;
+        }
+
         $edits['toFormat'] = $format;
         $edits[$format] = $transformerParams[$format] ?? AwsServerlessHelpers::getFormatOptions($format, $config, $transform);
         
