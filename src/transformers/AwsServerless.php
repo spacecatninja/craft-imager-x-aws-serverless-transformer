@@ -54,6 +54,12 @@ class AwsServerless extends Component implements TransformerInterface
      */
     public function transform(Asset|string $image, array $transforms): ?array
     {
+        if (!$image instanceof Asset) {
+            $message = 'The AWS Serverless Image Handler transformer can only transform assets in AWS S3 volumes, not external URLs or local paths.';
+            Craft::error($message, __METHOD__);
+            throw new ImagerException($message);
+        }
+
         $transformedImages = [];
 
         foreach ($transforms as $transform) {
