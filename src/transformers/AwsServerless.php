@@ -101,7 +101,16 @@ class AwsServerless extends Component implements TransformerInterface
         if (!$config->getSetting('removeMetadata', $transform) || $config->getSetting('preserveColorProfiles', $transform)) {
             $edits['withMetadata'] = true;
         }
-        
+
+        // Newer versions of the image handler keep metadata by default, and only strips it with these.
+        if ($config->getSetting('removeMetadata', $transform)) {
+            $edits['stripExif'] = true;
+
+            if (!$config->getSetting('preserveColorProfiles', $transform)) {
+                $edits['stripIcc'] = true;
+            }
+        }
+
         // Set resize 
         if (isset($transform['width'])) {
             if (isset($transform['pad'])) {
