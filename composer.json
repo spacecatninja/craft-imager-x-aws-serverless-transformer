@@ -2,7 +2,7 @@
     "name": "spacecatninja/imager-x-aws-serverless-transformer",
     "description": "AWS Serverless Image Handler transformer for Imager X",
     "type": "craft-plugin",
-    "version": "3.0.2",
+    "version": "3.0.3",
     "license": "MIT",
     "keywords": [
         "craft",
