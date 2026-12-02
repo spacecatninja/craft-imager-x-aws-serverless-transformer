@@ -1,17 +1,26 @@
 # AWS Serverless Image Handler transformer for Imager X
 
-A plugin for using AWS Serverless Image Handler as a transformer in Imager X.   
+> [!IMPORTANT]
+> This plugin is no longer developed. AWS has renamed the Serverless Image Handler to 
+> [Dynamic Image Transformation for Amazon CloudFront](https://aws.amazon.com/solutions/implementations/dynamic-image-transformation-for-amazon-cloudfront/), 
+> and its successor is the [AWS DIT transformer for Imager X](https://github.com/spacecatninja/craft-imager-x-aws-dit-transformer), 
+> which supports both the Lambda and the ECS architecture, and more of Imager X' transform parameters.
+
+A plugin for using AWS Serverless Image Handler, now Dynamic Image Transformation for Amazon CloudFront, as a transformer in Imager X.   
 Also, an example of [how to make a custom transformer for Imager X](https://imager-x.spacecat.ninja/extending.html#transformers).
 
 ## Requirements
 
 This plugin requires Craft CMS 5.0.0-beta.1 or later, [Imager X 5.0.0-beta.1](https://github.com/spacecatninja/craft-imager-x/) or later,
-and a working [AWS Serverless Image Handler](https://aws.amazon.com/solutions/implementations/serverless-image-handler/) setup.
+and a working [Dynamic Image Transformation for Amazon CloudFront](https://aws.amazon.com/solutions/implementations/dynamic-image-transformation-for-amazon-cloudfront/) 
+(formerly AWS Serverless Image Handler) setup that uses the **Lambda architecture**. The ECS architecture, which 
+was added in version 8, uses a different request format and isn't supported.
  
 ## Usage
 
-First of all, you need to set up an [AWS Serverless Image Handler](https://aws.amazon.com/solutions/implementations/serverless-image-handler/)
-in AWS. If you need help and pointers, Andrew Welch has [a thorough blog post about it](https://nystudio107.com/blog/setting-up-your-own-image-transform-service).
+First of all, you need to set up [Dynamic Image Transformation for Amazon CloudFront](https://aws.amazon.com/solutions/implementations/dynamic-image-transformation-for-amazon-cloudfront/)
+in AWS, using the Lambda architecture. If you need help and pointers, Andrew Welch has [a thorough blog post about it](https://nystudio107.com/blog/setting-up-your-own-image-transform-service), 
+written when it was still called Serverless Image Handler.
 
 Next, install and configure this transformer as described below. Then, in your [Imager X config](https://imager-x.spacecat.ninja/configuration.html), 
 set the transformer to `awsserverless`, ie:
@@ -82,7 +91,7 @@ You can configure the transformer by creating a file in your config folder calle
 `imager-x-aws-serverless-transformer.php`, and override settings as needed.
 
 ### distributionUrl [string] (required)
-Default: `'distributionUrl'`  
+Default: `''`  
 This is the URL to your AWS Serverless Image Handler distribution. Supports environment variables. Example:
 
 ```
