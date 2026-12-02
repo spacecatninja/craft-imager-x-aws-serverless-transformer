@@ -66,7 +66,7 @@ class AwsServerlessHelpers
      *
      * @return array|null
      */
-    public static function parseColor(string $color, float $opacity = null): ?array
+    public static function parseColor(string $color, ?float $opacity = null): ?array
     {
         $col = color($color);
 

@@ -21,7 +21,7 @@ class AwsServerlessTransformedImageModel extends BaseTransformedImageModel imple
      * @param Asset|null  $source
      * @param array|null  $params
      */
-    public function __construct(string $imageUrl = null, Asset $source = null, array $params = null)
+    public function __construct(?string $imageUrl = null, ?Asset $source = null, ?array $params = null)
     {
         if ($imageUrl !== null) {
             $this->url = $imageUrl;
