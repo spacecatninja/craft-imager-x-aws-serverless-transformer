@@ -219,6 +219,11 @@ class AwsServerless extends Component implements TransformerInterface
 
         $requestParams['edits'] = $edits;
 
+        // The image handler ignores keys it doesn't know, but they change the URL
+        if ($settings->cacheBust && $image->dateModified !== null) {
+            $requestParams['modified'] = $image->dateModified->getTimestamp();
+        }
+
         // Encode the $config and create the $url
         try {
             $encodedRequestParams = json_encode($requestParams, JSON_THROW_ON_ERROR | JSON_FORCE_OBJECT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_NUMERIC_CHECK);

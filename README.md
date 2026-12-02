@@ -114,6 +114,14 @@ Supports environment variables.
 
 Be careful with this! Once enabled on the server side, any transform URL without a valid signature will return an error.
 
+### cacheBust [bool]
+Default: `false`  
+When enabled, the asset's modification date is added to its transform URLs. When the file changes, for instance after 
+it's edited in Craft's image editor, the URLs change too, and CloudFront gets a new transform instead of returning the 
+old one from its cache.
+
+Enabling it changes all transform URLs, so the image handler makes every transform again the first time it's requested.
+
 Price, license and support
 ---
 The plugin is released under the MIT license. It requires Imager X, which is a commercial 
