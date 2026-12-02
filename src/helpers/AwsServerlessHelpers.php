@@ -83,25 +83,26 @@ class AwsServerlessHelpers
     /**
      * @param string      $format
      * @param ConfigModel $config
+     * @param array|null  $transform Settings set on the transform, like `jpegQuality`, take precedence over the config.
      *
      * @return array
      */
-    public static function getFormatOptions(string $format, ConfigModel $config): array
+    public static function getFormatOptions(string $format, ConfigModel $config, ?array $transform = null): array
     {
         return match ($format) {
             'jpeg' => [
-                'quality' => $config->jpegQuality,
-                'progressive' => $config->interlace !== false,
+                'quality' => $config->getSetting('jpegQuality', $transform),
+                'progressive' => $config->getSetting('interlace', $transform) !== false,
                 'optimiseCoding' => true,
                 'trellisQuantisation' => true,
                 'overshootDeringing' => true,
             ],
             'png' => [
-                'compressionLevel' => $config->pngCompressionLevel,
-                'progressive' => $config->interlace !== false,
+                'compressionLevel' => $config->getSetting('pngCompressionLevel', $transform),
+                'progressive' => $config->getSetting('interlace', $transform) !== false,
             ],
             'webp' => [
-                'quality' => $config->webpQuality
+                'quality' => $config->getSetting('webpQuality', $transform)
             ],
             default => [],
         };

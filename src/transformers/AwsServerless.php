@@ -168,7 +168,7 @@ class AwsServerless extends Component implements TransformerInterface
 
         $format = self::$formatTranslate[$format] ?? $format;
         $edits['toFormat'] = $format;
-        $edits[$format] = $transformerParams[$format] ?? AwsServerlessHelpers::getFormatOptions($format, $config);
+        $edits[$format] = $transformerParams[$format] ?? AwsServerlessHelpers::getFormatOptions($format, $config, $transform);
         
         unset($transformerParams['toFormat'], $transformerParams['jpeg'], $transformerParams['png'], $transformerParams['webp']);
 
