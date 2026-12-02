@@ -228,11 +228,12 @@ class AwsServerless extends Component implements TransformerInterface
         }
 
         $path = '/' . base64_encode($encodedRequestParams);
-        $url = rtrim($settings->distributionUrl, '/') . $path;
+        $url = rtrim((string)App::parseEnv($settings->distributionUrl), '/') . $path;
+        $signatureKey = (string)App::parseEnv($settings->signatureKey);
 
-        if (! empty($settings->signatureKey)) {
+        if (!empty($signatureKey)) {
             // Prepare the signature if the settings model has a key we should use
-            $signature = hash_hmac('sha256', $path, $settings->signatureKey);
+            $signature = hash_hmac('sha256', $path, $signatureKey);
             // Append the signature to the URL
             $url .= '?signature=' . $signature;
         }

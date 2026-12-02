@@ -83,7 +83,7 @@ You can configure the transformer by creating a file in your config folder calle
 
 ### distributionUrl [string] (required)
 Default: `'distributionUrl'`  
-This is the URL to your AWS Serverless Image Handler distribution. Example:
+This is the URL to your AWS Serverless Image Handler distribution. Supports environment variables. Example:
 
 ```
 'distributionUrl' => 'https://dg5e6u1m25arf.cloudfront.net',
@@ -110,6 +110,7 @@ Default: `''`
 The AWS Image Handler supports using [signed URLs](https://docs.aws.amazon.com/solutions/latest/serverless-image-handler/considerations.html#image-url-signature) 
 to prevent third parties from generating their own transforms. Once you’ve configured the image handler to use them,
 add your signing key and generated URLs will include a `?signature=` param that’s properly hashed and ready to go.
+Supports environment variables.
 
 Be careful with this! Once enabled on the server side, any transform URL without a valid signature will return an error.
 
